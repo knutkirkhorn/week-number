@@ -37,6 +37,19 @@ test('input string date returns a week number', t => {
 	t.is(result, expectedResult);
 });
 
+test('week 1 starts in December when January 1 is a Thursday', t => {
+	t.is(weekNumber('December 28, 2025'), 52);
+	t.is(weekNumber('December 29, 2025'), 1);
+	t.is(weekNumber('January 1, 2026'), 1);
+});
+
+test('a year starting on Thursday ends with week 53', t => {
+	t.is(weekNumber('December 21, 2026'), 52);
+	t.is(weekNumber('December 28, 2026'), 53);
+	t.is(weekNumber('January 1, 2027'), 53);
+	t.is(weekNumber('January 4, 2027'), 1);
+});
+
 test.serial('yesterday is previous week if current day is monday and not at the start of the year', t => {
 	// Mock current time to Monday (September 2, 2019)
 	const realNow = Date.now;
