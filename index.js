@@ -31,7 +31,7 @@ export default function weekNumber(date) {
 	const timeDifference = firstDayOfWeek - firstDayOfYear;
 	const daysDifference = timeDifference / millisecondsInDay;
 
-	return Math.ceil(daysDifference / daysInWeek);
+	return Math.floor(daysDifference / daysInWeek) + 1;
 }
 
 export function yesterdayWeekNumber() {
